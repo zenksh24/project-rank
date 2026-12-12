@@ -1,0 +1,12 @@
+/dataset/
+/log.txt
+/output.csv
+/*.zip
+/agent-trace/
+/code/evaluation/
+/submission-stage/
+/*.jpg
+/*.json
+*.log
+node_modules/
+.env*

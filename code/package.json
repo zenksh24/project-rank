@@ -1,0 +1,16 @@
+{
+  "name": "project-rank-campaign-agent",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Evidence-based marketing allocation and campaign evaluation",
+  "main": "main.cjs",
+  "engines": {
+    "node": ">=24.0.0"
+  },
+  "scripts": {
+    "start": "node main.cjs",
+    "test": "node check.cjs",
+    "verify": "node verify.cjs"
+  },
+  "dependencies": {}
+}
