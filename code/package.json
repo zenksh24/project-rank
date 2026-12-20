@@ -9,7 +9,7 @@
   },
   "scripts": {
     "start": "node main.cjs",
-    "test": "node check.cjs",
+    "test": "node --test guardrails.test.cjs && node check.cjs",
     "verify": "node verify.cjs"
   },
   "dependencies": {}
