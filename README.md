@@ -16,15 +16,28 @@ Choose **Export CSV** to download the current scenario. The local run below gene
 
 ## Run
 
-1. Copy the complete `dataset/` directory from the linked challenge snapshot into this repository beside `code/`. Include the original media, briefs and SQLite files.
-2. Run the planner and its checks from the repository root.
+Use Node.js 24 and run the commands from the repository root.
+
+### Check funding limits without the dataset
+
+```sh
+node --test code/guardrails.test.cjs
+```
+
+These seven tests use a single simulated placement. They check whether the planner funds or blocks it when a rate is exactly at the limit, rounds down to the limit, or still has pending outcomes. They also cover missing reports and zero denominators.
+
+### Generate and validate all 500 plans
+
+Copy the complete `dataset/` directory from the [challenge snapshot](https://github.com/interviewstreet/hackerrank-orchestrate-december26/tree/44cc3a7d4938176de59dc28420d9ce95839f380a) beside `code/`. Include the media, campaign briefs and SQLite files.
 
 ```sh
 node code/main.cjs
-node code/check.cjs
+npm --prefix code test
 ```
 
-The first command generates `output.csv` and the per-request traces, verdicts and usage report in `code/evaluation/`. The second compares allocations with the worked examples and checks whether the evaluator rejects intentionally corrupted plans. To recheck the existing output, run `node code/verify.cjs`.
+The first command writes `output.csv` at the repository root and generates the traces, verdicts and usage report in `code/evaluation/`. The second runs the funding tests, compares allocations with the worked examples and checks that the evaluator rejects deliberately corrupted plans.
+
+To recheck an existing CSV against its traces without generating new plans, run `node code/verify.cjs`.
 
 ## Local validation
 
