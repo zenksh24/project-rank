@@ -18,6 +18,20 @@ This regenerates `output.csv`, `code/evaluation/traces.jsonl`, `code/evaluation/
 
 The programmatic entry point is `require('./code/main.cjs').predict(requestRows)`. Each return item contains the answer and its trace. The sample file is read only by the regression tests. No result rows are edited after generation.
 
+## Test funding limits without the dataset
+
+From the repository root, run this command with Node.js 24.
+
+```sh
+node --test code/guardrails.test.cjs
+```
+
+The tests call the planner with one eligible placement and a $100 budget. With a 12% limit, eight settled misroutes plus four unresolved cases out of 100 allow funding when the client explicitly asks for a worst-case check. A fifth unresolved case blocks funding. Without that instruction, pending results keep the budget on hold.
+
+The tests check the allocated and unallocated dollars as well as the reported rate. They also cover missing reports, a zero denominator, and a rate of 12.001% that displays as 12%.
+
+With the full dataset in place, run `npm --prefix code test` to run these tests followed by the sample and mutation checks.
+
 ## How the planner decides
 
 - **Retrieval** — The program reads each brief, joins requests to scopes and ads to deliveries, and follows each delivery to its own reports. Explicit reference deliveries can be read outside the buying scope. Each source must have been published by the cutoff. Ad limits also have to be effective. Later signed reconciliations supersede earlier counts for the same event. Dashboard counts never substitute for a required signed reconciliation.
